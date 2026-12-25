@@ -9,7 +9,7 @@ import { IExperience } from '@/pages/api/personal/experiences';
 const Experience = () => {
     const { experiences } = useAppContext();
 
-    const experienceTimelineItems = (experiences: IExperience) => {
+    const experienceTimelineItem = (exp: IExperience) => {
         return {
             children: (
                 <motion.div
@@ -23,31 +23,34 @@ const Experience = () => {
                         <div className="flex flex-col">
                             <div className="flex items-center gap-2">
                                 <h3 className="text-base font-bold text-accent-primary">
-                                    {experiences.position}
+                                    {exp.position}
                                 </h3>
-                                {experiences.level && (
-                                    <span>({experiences?.level})</span>
-                                )}
+                                {exp.level && <span>({exp?.level})</span>}
                             </div>
                             <div className="flex items-center justify-start gap-1">
                                 <h4 className="font-semibold text-accent-secondary">
-                                    {experiences.company}
+                                    {exp.company}
                                 </h4>
-                                {experiences?.type && (
+                                {exp.setup && (
                                     <span className="text-accent-secondary">
-                                        ({experiences?.type})
+                                        • {exp?.setup}
+                                    </span>
+                                )}
+                                {exp?.type && (
+                                    <span className="text-accent-secondary">
+                                        ({exp?.type})
                                     </span>
                                 )}
                             </div>
                         </div>
                         <div className="flex items-center">
                             <p className="font-semibold text-right text-accent-primary">
-                                {experiences.duration}
+                                {exp.duration}
                             </p>
                         </div>
                     </div>
                     <div className="flex flex-col px-3">
-                        {experiences.description.map((pointer, i) => {
+                        {exp.description.map((pointer, i) => {
                             return (
                                 <div className="flex gap-3" key={i}>
                                     <div className="text-accent-secondary">
@@ -70,7 +73,7 @@ const Experience = () => {
             <Timeline
                 className={quicksand.className}
                 items={experiences.map((experience) => {
-                    return experienceTimelineItems(experience);
+                    return experienceTimelineItem(experience);
                 })}
             />
         </Container>
